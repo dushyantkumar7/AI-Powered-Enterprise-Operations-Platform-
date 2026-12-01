@@ -1,0 +1,61 @@
+.app-shell { min-height: 100vh; display: grid; grid-template-columns: 220px 1fr; }
+aside { background: #14291f; color: #eaf1ec; padding: 34px 24px; }
+.brand { font-family: 'Manrope', sans-serif; font-size: 19px; letter-spacing: 1.5px; font-weight: 700; }
+.brand span { color: #88a99a; }
+nav { display: flex; flex-direction: column; gap: 6px; margin-top: 46px; }
+nav a { color: #aebdb5; text-decoration: none; padding: 11px 12px; border-radius: 7px; font-size: 14px; }
+nav a.active { color: white; background: #264136; }
+.content { width: 100%; max-width: 1180px; margin: 0 auto; padding: 36px 44px 56px; }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.eyebrow { color: #718078; font-size: 11px; letter-spacing: 1.8px; margin: 0 0 7px; }
+h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+h1 { font-size: 28px; margin: 0; }
+.live { color: #607068; font-size: 13px; }
+.live i { display: inline-block; width: 8px; height: 8px; background: #65a47f; border-radius: 50%; margin-right: 8px; }
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px; }
+.metrics article { background: white; border: 1px solid #dde3de; border-radius: 9px; padding: 18px 20px; }
+.metrics p { color: #77837d; font-size: 13px; margin: 0 0 10px; }
+.metrics strong { display: block; font-family: 'Manrope', sans-serif; font-size: 28px; }
+.metrics span { color: #99a39e; font-size: 12px; }
+.grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; }
+.panel { background: white; border: 1px solid #dde3de; border-radius: 9px; padding: 20px; }
+.panel-heading { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #edf0ed; padding-bottom: 14px; margin-bottom: 4px; }
+.panel-heading h2 { font-size: 15px; margin: 0; }
+.panel-heading button { border: 0; background: #eef3ef; color: #59685f; border-radius: 5px; padding: 7px 10px; cursor: pointer; }
+.panel-heading span { color: #87948e; font-size: 12px; }
+.task, .approval { display: flex; justify-content: space-between; align-items: center; padding: 15px 2px; border-bottom: 1px solid #f0f2f0; }
+.task:last-child, .approval:last-child { border: 0; }
+.task span, .approval span { color: #9aa49f; font-size: 10px; letter-spacing: .5px; }
+.task h3, .approval h3 { font-size: 13px; margin: 4px 0 3px; }
+.task p, .approval p { color: #86918b; font-size: 12px; margin: 0; }
+.progress { width: 95px; text-align: right; }
+.progress b { font-size: 11px; color: #66756d; }
+.progress div { height: 4px; background: #edf1ed; border-radius: 4px; margin-top: 7px; overflow: hidden; }
+.progress i { display: block; height: 100%; background: #668b78; }
+.actions { display: flex; gap: 6px; }
+.actions button { border: 1px solid #dfe5e1; background: white; border-radius: 5px; padding: 7px 9px; cursor: pointer; font-size: 12px; }
+.actions .approve { background: #1f5140; color: white; border-color: #1f5140; }
+.status { padding: 5px 8px; border-radius: 20px; }
+.status.approved { color: #337153; background: #edf6f0; }
+.status.rejected { color: #9a5858; background: #faeeee; }
+.assistant { margin-top: 14px; }
+.assistant form { display: flex; gap: 8px; margin-top: 14px; }
+.assistant input { flex: 1; border: 1px solid #dfe5e1; border-radius: 7px; padding: 11px 13px; outline: none; }
+.assistant input:focus { border-color: #799887; }
+.assistant form button { border: 0; background: #1f5140; color: white; border-radius: 7px; padding: 0 18px; cursor: pointer; }
+.answer { background: #f5f7f4; border-radius: 7px; padding: 12px 14px; margin-top: 14px; font-size: 13px; }
+.answer p { margin: 5px 0 0; color: #65736c; }
+@media (max-width: 900px) {
+  .app-shell { grid-template-columns: 1fr; }
+  aside { padding: 18px 22px; }
+  aside nav { display: none; }
+  .content { padding: 28px 20px; }
+  .grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .metrics { grid-template-columns: 1fr; }
+  header { align-items: flex-start; }
+  .live { display: none; }
+  .task, .approval { align-items: flex-start; }
+  .progress { width: 70px; }
+}
