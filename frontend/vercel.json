@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://operations-platform-api-l58q.onrender.com/api/:path*"
+    }
+  ]
+}

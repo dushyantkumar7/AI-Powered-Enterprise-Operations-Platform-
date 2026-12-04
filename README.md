@@ -51,6 +51,8 @@ docker compose up --build
 
 ## Render backend deployment
 
-The root `render.yaml` Blueprint defines a free Docker web service for the Spring Boot API. Create a Render Blueprint from this repository and deploy the `operations-platform-api` service. Its health check uses `/actuator/health`.
+The root `render.yaml` Blueprint defines a free Docker web service for the Spring Boot API. The service uses a generated admin password and requires authentication for API operations. The initial username is `admin`; retrieve the generated password from the Render service's environment settings. The health check uses `/actuator/health`.
 
-After Render provides the service URL, set `VITE_API_BASE_URL` to that URL in the Vercel project's Preview and Production environment variables, then redeploy the frontend. The backend's `APP_CORS_ALLOWED_ORIGINS` setting allows this Vercel project's preview domains.
+The frontend's `vercel.json` proxies `/api/*` to Render so session cookies remain same-origin in the browser. The backend accepts only Vercel project origins and applies CSRF protection to state-changing requests.
+
+For local development, set `APP_ADMIN_PASSWORD` before starting the backend. The Vite proxy keeps API requests same-origin during development. Free Render instances may sleep when idle, and the sample operations are in-memory demo data.
