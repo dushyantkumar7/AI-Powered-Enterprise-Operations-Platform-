@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? ''
+
 function App() {
   const [dashboard, setDashboard] = useState(null)
   const [message, setMessage] = useState('')
   const [chat, setChat] = useState(null)
 
   const loadDashboard = () => {
-    fetch('/api/dashboard')
+    fetch(`${apiBaseUrl}/api/dashboard`)
       .then((response) => response.json())
       .then(setDashboard)
       .catch(() => setDashboard(null))
@@ -18,7 +20,7 @@ function App() {
   const sendMessage = async (event) => {
     event.preventDefault()
     if (!message.trim()) return
-    const response = await fetch('/api/chat', {
+    const response = await fetch(`${apiBaseUrl}/api/chat`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ message }),
@@ -27,7 +29,7 @@ function App() {
   }
 
   const decide = async (id, approved) => {
-    await fetch(`/api/approvals/${id}`, {
+    await fetch(`${apiBaseUrl}/api/approvals/${id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ approved }),

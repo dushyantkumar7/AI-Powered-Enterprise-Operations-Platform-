@@ -48,3 +48,9 @@ The UI runs at `http://localhost:5173`.
 ```bash
 docker compose up --build
 ```
+
+## Render backend deployment
+
+The root `render.yaml` Blueprint defines a free Docker web service for the Spring Boot API. Create a Render Blueprint from this repository and deploy the `operations-platform-api` service. Its health check uses `/actuator/health`.
+
+After Render provides the service URL, set `VITE_API_BASE_URL` to that URL in the Vercel project's Preview and Production environment variables, then redeploy the frontend. The backend's `APP_CORS_ALLOWED_ORIGINS` setting allows this Vercel project's preview domains.
