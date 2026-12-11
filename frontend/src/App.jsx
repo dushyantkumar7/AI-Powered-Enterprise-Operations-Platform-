@@ -1,230 +1,156 @@
-import { useState } from 'react'
 import './App.css'
 
-const capabilities = [
+const focusAreas = [
   {
     number: '01',
-    title: 'AI-assisted operations',
-    description: 'A context-aware assistant interprets operational signals and turns complex system state into clear next actions.',
+    title: 'Machine learning',
+    description: 'Python-first workflows for exploring data, training models, and evaluating useful outcomes.',
+    tags: ['Python', 'Modeling', 'Evaluation'],
   },
   {
     number: '02',
-    title: 'Human-in-the-loop control',
-    description: 'High-impact decisions remain transparent and accountable with a structured approval workflow.',
+    title: 'Generative AI & LLMs',
+    description: 'Building practical applications around language models, structured outputs, and grounded answers.',
+    tags: ['GenAI', 'LLMs', 'Prompt design'],
   },
   {
     number: '03',
-    title: 'Enterprise-ready architecture',
-    description: 'Spring security, CSRF protection, role-ready APIs, Docker, and managed cloud deployment are built in.',
+    title: 'RAG & AI agents',
+    description: 'Exploring retrieval, tool use, and human oversight to make AI workflows more dependable.',
+    tags: ['RAG', 'Embeddings', 'Agents'],
+  },
+  {
+    number: '04',
+    title: 'Backend development',
+    description: 'Creating secure APIs and service foundations that bring product ideas into working software.',
+    tags: ['REST APIs', 'Java', 'Spring Boot'],
   },
 ]
 
-const stack = [
-  { name: 'React', detail: 'Responsive interface' },
-  { name: 'Spring Boot', detail: 'Secure REST services' },
-  { name: 'Java', detail: 'Enterprise backend' },
-  { name: 'Docker', detail: 'Portable deployment' },
-  { name: 'Vercel', detail: 'Frontend delivery' },
-  { name: 'Render', detail: 'Cloud infrastructure' },
-]
-
-const tasks = [
-  { id: 'OPS-241', title: 'Inventory reconciliation', team: 'Supply chain', progress: 72 },
-  { id: 'OPS-238', title: 'Customer retention workflow', team: 'Growth', progress: 48 },
-  { id: 'OPS-229', title: 'Cloud cost optimization', team: 'Platform', progress: 91 },
-]
+const technologies = ['Python', 'Machine Learning', 'Generative AI', 'LLMs', 'RAG', 'AI Agents', 'Backend APIs']
 
 function App() {
-  const [prompt, setPrompt] = useState('')
-  const [response, setResponse] = useState('')
-  const [isThinking, setIsThinking] = useState(false)
-
-  const askAssistant = (event) => {
-    event.preventDefault()
-    if (!prompt.trim() || isThinking) return
-    setIsThinking(true)
-    setResponse('')
-    window.setTimeout(() => {
-      setResponse('I found 3 approvals that need attention. No critical issues are detected, and all active workflows are progressing normally.')
-      setIsThinking(false)
-    }, 650)
-  }
-
   return (
     <main>
       <nav className="topbar" aria-label="Primary navigation">
-        <a className="logo" href="#top" aria-label="Nexus Ops home">
-          <span className="logo-mark">N</span>
-          <span>NEXUS<span>OPS</span></span>
+        <a className="logo" href="#top" aria-label="Dushyant Kumar home">
+          <span className="logo-mark">D</span>
+          <span>DUSHYANT KUMAR</span>
         </a>
         <div className="nav-links">
-          <a href="#overview">Overview</a>
-          <a href="#capabilities">Capabilities</a>
-          <a href="#architecture">Architecture</a>
+          <a href="#focus">Focus</a>
+          <a href="#work">Featured work</a>
+          <a href="#about">About</a>
         </div>
-        <a className="nav-cta" href="#demo">Explore demo <span aria-hidden="true">↗</span></a>
+        <a className="nav-cta" href="https://github.com/dushyantkumar7" target="_blank" rel="noreferrer">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
       </nav>
 
       <section className="hero" id="top">
         <div className="hero-copy">
-          <p className="eyebrow"><span></span> AI OPERATIONS PLATFORM</p>
-          <h1>Intelligence for the work that keeps business <em>moving.</em></h1>
+          <p className="eyebrow"><span></span> AI • MACHINE LEARNING • BACKEND</p>
+          <h1>Building thoughtful software for an <em>intelligent</em> world.</h1>
           <p className="hero-description">
-            Nexus Ops brings operational context, automated analysis, and human approvals into one focused control layer.
+            I’m Dushyant, a developer focused on Python, machine learning, and generative AI. I’m exploring how LLMs, RAG, and AI agents can become useful, dependable products.
           </p>
           <div className="hero-actions">
-            <a className="primary-button" href="#demo">View live system <span aria-hidden="true">→</span></a>
-            <a className="text-button" href="#overview">Read case study <span aria-hidden="true">↓</span></a>
+            <a className="primary-button" href="#work">Explore my work <span aria-hidden="true">→</span></a>
+            <a className="text-button" href="#focus">What I’m focused on <span aria-hidden="true">↓</span></a>
           </div>
+          <div className="availability"><i></i> Open to AI and backend opportunities</div>
         </div>
 
-        <div className="hero-visual" aria-label="Platform preview">
-          <div className="orb orb-one"></div>
-          <div className="orb orb-two"></div>
-          <div className="dashboard-card">
-            <div className="dashboard-top">
-              <div>
-                <p>Operational health</p>
-                <strong>98.4%</strong>
-              </div>
-              <span className="status-pill"><i></i> Live</span>
-            </div>
-            <div className="chart" aria-hidden="true">
-              <div className="chart-grid"></div>
-              <svg viewBox="0 0 420 150" preserveAspectRatio="none">
-                <defs>
-                  <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#9dbd83" stopOpacity=".38" />
-                    <stop offset="100%" stopColor="#9dbd83" stopOpacity="0" />
-                  </linearGradient>
-                </defs>
-                <path className="chart-area" d="M0 116 C38 108 58 112 88 92 S145 102 177 72 S225 84 257 56 S321 68 350 38 S392 48 420 24 L420 150 L0 150 Z" />
-                <path className="chart-line" d="M0 116 C38 108 58 112 88 92 S145 102 177 72 S225 84 257 56 S321 68 350 38 S392 48 420 24" />
-              </svg>
-            </div>
-            <div className="dashboard-footer">
-              <div><span>Active workflows</span><strong>24</strong></div>
-              <div><span>AI actions</span><strong>1.8k</strong></div>
-              <div><span>Needs review</span><strong>3</strong></div>
-            </div>
-          </div>
+        <div className="hero-visual" aria-label="AI engineering focus areas">
+          <div className="orbit orbit-one"></div>
+          <div className="orbit orbit-two"></div>
+          <div className="orbit orbit-three"></div>
+          <div className="focus-core"><span>DK</span><strong>AI engineering</strong><small>Ideas into useful systems</small></div>
+          <div className="orbit-label label-python"><i>Py</i> Python</div>
+          <div className="orbit-label label-llm"><i>LLM</i> Generative AI</div>
+          <div className="orbit-label label-rag"><i>R</i> RAG</div>
+          <div className="orbit-label label-api"><i>API</i> Backend</div>
         </div>
       </section>
 
-      <section className="proof-strip" id="overview">
-        <div><strong>24</strong><span>Active workflows</span></div>
-        <div><strong>98.4%</strong><span>Platform health</span></div>
-        <div><strong>1.8k</strong><span>AI actions automated</span></div>
-        <p>Designed for clarity.<br />Built for real operations.</p>
+      <section className="technology-strip" aria-label="Technology interests">
+        <span>BUILDING ACROSS</span>
+        {technologies.map((technology) => <b key={technology}>{technology}</b>)}
       </section>
 
-      <section className="capabilities" id="capabilities">
+      <section className="focus-section" id="focus">
         <div className="section-heading">
-          <p className="eyebrow"><span></span> PLATFORM CAPABILITIES</p>
-          <h2>Less noise. More <em>momentum.</em></h2>
+          <div>
+            <p className="eyebrow"><span></span> AREAS I’M BUILDING IN</p>
+            <h2>Curiosity, backed by <em>engineering.</em></h2>
+          </div>
+          <p className="section-intro">My interests sit at the intersection of applied AI and strong software foundations—turning new ideas into systems people can actually use.</p>
         </div>
-        <div className="capability-grid">
-          {capabilities.map((item) => (
-            <article key={item.number}>
-              <span>{item.number}</span>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-              <a href="#architecture" aria-label={`Learn about ${item.title}`}>Explore <b>→</b></a>
+        <div className="focus-grid">
+          {focusAreas.map((area) => (
+            <article key={area.number}>
+              <span className="focus-number">{area.number}</span>
+              <h3>{area.title}</h3>
+              <p>{area.description}</p>
+              <div className="tag-row">
+                {area.tags.map((tag) => <span key={tag}>{tag}</span>)}
+              </div>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="architecture" id="architecture">
-        <div className="architecture-copy">
-          <p className="eyebrow light"><span></span> SYSTEM AT A GLANCE</p>
-          <h2>One secure layer from signal to <em>decision.</em></h2>
-          <p>Nexus Ops connects operational data, AI reasoning, approval state, and user experience in a modular full-stack architecture.</p>
-          <div className="stack-list">
-            {stack.map((item) => (
-              <div key={item.name}>
-                <span></span>
-                <strong>{item.name}</strong>
-                <small>{item.detail}</small>
-              </div>
-            ))}
+      <section className="work-section" id="work">
+        <div className="work-copy">
+          <p className="eyebrow light"><span></span> FEATURED PROJECT</p>
+          <h2>Nexus Ops</h2>
+          <p className="work-lede">An enterprise operations platform with a context-aware assistant and human-reviewed workflows.</p>
+          <p className="work-detail">
+            Built as a full-stack application with a React interface and a Java/Spring Boot API. The project explores secure sessions, approval flows, operational dashboards, and assistant responses grounded in application data.
+          </p>
+          <div className="work-tags">
+            <span>React</span><span>Java 17</span><span>Spring Boot</span><span>Spring Security</span><span>Docker</span>
+          </div>
+          <div className="work-actions">
+            <a className="primary-button light-button" href="https://frontend-lmad-git-deploy-render-backend-dushyantkumar-projects.vercel.app" target="_blank" rel="noreferrer">
+              View live preview <span aria-hidden="true">↗</span>
+            </a>
+            <a className="work-link" href="https://github.com/dushyantkumar7/AI-Powered-Enterprise-Operations-Platform-" target="_blank" rel="noreferrer">
+              Source code <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
-
-        <div className="flow-card">
-          <div className="flow-heading"><span>INTELLIGENCE FLOW</span><span>LIVE</span></div>
-          <div className="flow">
-            <div className="flow-node"><i>01</i><div><strong>Operational data</strong><span>Context and activity</span></div></div>
-            <div className="flow-line"></div>
-            <div className="flow-node featured"><i>02</i><div><strong>AI analysis</strong><span>Recommend next action</span></div></div>
-            <div className="flow-line"></div>
-            <div className="flow-node"><i>03</i><div><strong>Human approval</strong><span>Review and authorize</span></div></div>
+        <div className="project-preview" aria-label="Nexus Ops project architecture preview">
+          <div className="preview-top"><span>NEXUS OPS / SYSTEM MAP</span><i>PROJECT 01</i></div>
+          <div className="preview-content">
+            <div className="preview-node"><span>01</span><div><strong>Operations API</strong><small>Spring Boot · Java</small></div></div>
+            <div className="preview-connector"></div>
+            <div className="preview-node accent-node"><span>02</span><div><strong>Assistant context</strong><small>Tasks · approvals · policy</small></div></div>
+            <div className="preview-connector"></div>
+            <div className="preview-node"><span>03</span><div><strong>Human decision</strong><small>Review · approve · audit</small></div></div>
           </div>
+          <div className="preview-bottom"><span>SECURE BY DESIGN</span><span>HUMAN IN THE LOOP</span></div>
         </div>
       </section>
 
-      <section className="demo-section" id="demo">
-        <div className="demo-heading">
-          <div>
-            <p className="eyebrow"><span></span> INTERACTIVE SYSTEM PREVIEW</p>
-            <h2>See operations become <em>action.</em></h2>
-          </div>
-          <span>Sample workspace</span>
+      <section className="about-section" id="about">
+        <div className="about-mark">D<span>K</span></div>
+        <div>
+          <p className="eyebrow"><span></span> A LITTLE ABOUT ME</p>
+          <h2>Grounded in software.<br /><em>Curious about what’s next.</em></h2>
         </div>
-
-        <div className="demo-grid">
-          <div className="workflow-panel">
-            <div className="panel-heading">
-              <div><i></i> Active workflows</div>
-              <span>Today</span>
-            </div>
-            {tasks.map((task) => (
-              <article className="workflow-row" key={task.id}>
-                <div>
-                  <span>{task.id}</span>
-                  <strong>{task.title}</strong>
-                  <small>{task.team}</small>
-                </div>
-                <div className="progress">
-                  <span>{task.progress}%</span>
-                  <div><i style={{ width: `${task.progress}%` }}></i></div>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className="assistant-panel">
-            <div className="assistant-heading">
-              <div className="assistant-icon">AI</div>
-              <div><strong>Operations assistant</strong><span><i></i> Ready</span></div>
-            </div>
-            <div className="suggestions">
-              <button onClick={() => setPrompt('Show me items needing approval')}>Approval queue</button>
-              <button onClick={() => setPrompt('Summarize today’s operations')}>Daily summary</button>
-            </div>
-            <div className="chat-output" aria-live="polite">
-              {isThinking ? <p className="thinking">Analyzing operational context<span>...</span></p> : response && <p>{response}</p>}
-            </div>
-            <form onSubmit={askAssistant}>
-              <input
-                value={prompt}
-                onChange={(event) => setPrompt(event.target.value)}
-                placeholder="Ask about operations..."
-                aria-label="Ask the operations assistant"
-              />
-              <button type="submit" aria-label="Send question">→</button>
-            </form>
-          </div>
-        </div>
+        <p className="about-copy">
+          I enjoy working across the stack—from designing backend services to exploring how machine learning and language models can solve real problems. I’m currently growing my portfolio through hands-on projects in AI and backend development.
+        </p>
       </section>
 
       <footer>
         <a className="logo" href="#top">
-          <span className="logo-mark">N</span>
-          <span>NEXUS<span>OPS</span></span>
+          <span className="logo-mark">D</span>
+          <span>DUSHYANT KUMAR</span>
         </a>
-        <p>AI-powered operations, designed with humans in control.</p>
-        <a href="#top">Back to top ↑</a>
+        <p>Building useful things with AI and software.</p>
+        <a href="https://github.com/dushyantkumar7" target="_blank" rel="noreferrer">GitHub ↗</a>
       </footer>
     </main>
   )
