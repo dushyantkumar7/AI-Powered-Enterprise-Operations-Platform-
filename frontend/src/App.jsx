@@ -4,19 +4,19 @@ const focusAreas = [
   {
     number: '01',
     title: 'Machine learning',
-    description: 'Python-first workflows for exploring data, training models, and evaluating useful outcomes.',
+    description: 'Current focus: Python workflows for exploring data, training models, and evaluating useful outcomes.',
     tags: ['Python', 'Modeling', 'Evaluation'],
   },
   {
     number: '02',
     title: 'Generative AI & LLMs',
-    description: 'Building practical applications around language models, structured outputs, and grounded answers.',
+    description: 'Exploring practical applications around language models, structured outputs, and grounded answers.',
     tags: ['GenAI', 'LLMs', 'Prompt design'],
   },
   {
     number: '03',
     title: 'RAG & AI agents',
-    description: 'Exploring retrieval, tool use, and human oversight to make AI workflows more dependable.',
+    description: 'Learning retrieval, tool use, and human oversight patterns for more dependable AI workflows.',
     tags: ['RAG', 'Embeddings', 'Agents'],
   },
   {
@@ -50,7 +50,7 @@ function App() {
       <section className="hero" id="top">
         <div className="hero-copy">
           <p className="eyebrow"><span></span> AI • MACHINE LEARNING • BACKEND</p>
-          <h1>Building thoughtful software for an <em>intelligent</em> world.</h1>
+          <h1>AI &amp; backend developer building <em>what’s next.</em></h1>
           <p className="hero-description">
             I’m Dushyant, a developer focused on Python, machine learning, and generative AI. I’m exploring how LLMs, RAG, and AI agents can become useful, dependable products.
           </p>
@@ -58,7 +58,6 @@ function App() {
             <a className="primary-button" href="#work">Explore my work <span aria-hidden="true">→</span></a>
             <a className="text-button" href="#focus">What I’m focused on <span aria-hidden="true">↓</span></a>
           </div>
-          <div className="availability"><i></i> Open to AI and backend opportunities</div>
         </div>
 
         <div className="hero-visual" aria-label="AI engineering focus areas">
@@ -74,7 +73,7 @@ function App() {
       </section>
 
       <section className="technology-strip" aria-label="Technology interests">
-        <span>BUILDING ACROSS</span>
+        <span>CURRENT AI FOCUS</span>
         {technologies.map((technology) => <b key={technology}>{technology}</b>)}
       </section>
 
@@ -104,16 +103,21 @@ function App() {
         <div className="work-copy">
           <p className="eyebrow light"><span></span> FEATURED PROJECT</p>
           <h2>Nexus Ops</h2>
-          <p className="work-lede">An enterprise operations platform with a context-aware assistant and human-reviewed workflows.</p>
+          <p className="work-lede">A full-stack operations demo for secure workflows, approvals, and context-aware decision support.</p>
           <p className="work-detail">
-            Built as a full-stack application with a React interface and a Java/Spring Boot API. The project explores secure sessions, approval flows, operational dashboards, and assistant responses grounded in application data.
+            Built with a React interface and Java/Spring Boot API. Its deterministic assistant summarizes task and approval data; it is a decision-support prototype, not an LLM integration.
           </p>
           <div className="work-tags">
-            <span>React</span><span>Java 17</span><span>Spring Boot</span><span>Spring Security</span><span>Docker</span>
+            <span>React</span><span>Java 17</span><span>Spring Boot</span><span>Spring Security</span><span>CSRF</span><span>Docker</span>
+          </div>
+          <div className="work-highlights">
+            <article><span>01</span><div><strong>Secure sessions</strong><small>Authenticated API · CSRF · BCrypt</small></div></article>
+            <article><span>02</span><div><strong>Human-reviewed actions</strong><small>Approval creation and decisions</small></div></article>
+            <article><span>03</span><div><strong>Tested API behavior</strong><small>Auth · validation · CORS · CSRF</small></div></article>
           </div>
           <div className="work-actions">
             <a className="primary-button light-button" href="https://frontend-lmad-git-deploy-render-backend-dushyantkumar-projects.vercel.app" target="_blank" rel="noreferrer">
-              View live preview <span aria-hidden="true">↗</span>
+              Open live preview <span aria-hidden="true">↗</span>
             </a>
             <a className="work-link" href="https://github.com/dushyantkumar7/AI-Powered-Enterprise-Operations-Platform-" target="_blank" rel="noreferrer">
               Source code <span aria-hidden="true">↗</span>
@@ -136,11 +140,11 @@ function App() {
       <section className="about-section" id="about">
         <div className="about-mark">D<span>K</span></div>
         <div>
-          <p className="eyebrow"><span></span> A LITTLE ABOUT ME</p>
+          <p className="eyebrow"><span></span> ABOUT & CURRENT DIRECTION</p>
           <h2>Grounded in software.<br /><em>Curious about what’s next.</em></h2>
         </div>
         <p className="about-copy">
-          I enjoy working across the stack—from designing backend services to exploring how machine learning and language models can solve real problems. I’m currently growing my portfolio through hands-on projects in AI and backend development.
+          My project work demonstrates full-stack and backend foundations. I’m now building deeper experience in Python, machine learning, LLM applications, RAG, and AI agents through practical projects.
         </p>
       </section>
 
